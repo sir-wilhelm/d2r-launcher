@@ -1,28 +1,23 @@
-$source = "D:\Battle.net\Diablo II Resurrected - 1"
+$drive = "D:"
+$source = "C:\Program Files (x86)\Diablo II Resurrected"
+$source = "$drive\Battle.net\Diablo II Resurrected - 1"
 $destinations = @(
-    "D:\Battle.net\Diablo II Resurrected - 0",
-    "D:\Battle.net\Diablo II Resurrected - 2",
-    "D:\Battle.net\Diablo II Resurrected - 3",
-    "D:\Battle.net\Diablo II Resurrected - 4",
-    "D:\Battle.net\Diablo II Resurrected - 5",
-    "D:\Battle.net\Diablo II Resurrected - 6",
-    "D:\Battle.net\Diablo II Resurrected - 7",
-    "D:\Battle.net\Diablo II Resurrected - 8"
+    "$drive\Battle.net\Diablo II Resurrected - 0",
+    "$drive\Battle.net\Diablo II Resurrected - 2",
+    "$drive\Battle.net\Diablo II Resurrected - 3",
+    "$drive\Battle.net\Diablo II Resurrected - 4",
+    "$drive\Battle.net\Diablo II Resurrected - 5",
+    "$drive\Battle.net\Diablo II Resurrected - 6",
+    "$drive\Battle.net\Diablo II Resurrected - 7",
+    "$drive\Battle.net\Diablo II Resurrected - 8"
 )
 
-$exes = Get-ChildItem $source D*.exe
+$exes = Get-ChildItem $source -Filter D*.exe
 $itemsToSymLink = Get-ChildItem $source -Exclude D*.exe
 
 foreach ($destination in $destinations) {
-    Remove-Item -Path "$destination\*" -Recurse -Force
+    if (Test-Path $destination) { Remove-Item -Path "$destination\*" -Recurse -Force }
+    else { New-Item -ItemType Directory -Path $destination }
     $exes | ForEach-Object { Copy-Item -Path $_ -Destination $destination }
     $itemsToSymLink | ForEach-Object { New-Item -ItemType SymbolicLink -Path "$destination\$($_.Name)" -Target "$_" }
-}
-
-return
-
-foreach ($destination in $destinations) {
-    Remove-Item -Path "$destination\*" -Recurse -Force
-    Copy-Item -Path "$source\*" -Destination $destination -Recurse -Force
-    Write-Host "Copied to $destination"
 }

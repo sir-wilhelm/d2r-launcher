@@ -2,7 +2,7 @@
 
 param([switch]$Verbose, [switch]$PassThru)
 
-Function Split-AcrossMultiMonitors {
+Function SplitAcrossMultiMonitors {
     $d2rProcesses = Get-Process D2r | Sort-Object -Property Path
 
     # 2x 2560x1440 w/ d2r at 1280x800 - use both monitors
@@ -29,8 +29,33 @@ Function Split-AcrossMultiMonitors {
     exit
 }
 
+Function UpdateTitles {
+    $d2rProcesses = Get-Process D2r | Sort-Object -Property Path
+
+    # 2x 2560x1440 w/ d2r at 1280x800 - use both monitors
+    foreach ($d2rProcess in $d2rProcesses) {
+        if ($d2rProcess.CommandLine -match "(?<clientNum>\d+)(?:.*-address (?<realm>\w+))?") {
+            $clientNum = $matches["clientNum"]
+            $realm = $matches["realm"]
+            $title = "Diablo II: Resurrected"
+            switch ($clientNum) {
+                2 { & "$PSScriptRoot\Set-Window.ps1" -Id $d2rProcess.Id -Title "$clientNum - $realm - PyroKnight - $title"  -Verbose:$Verbose -PassThru:$PassThru }
+                3 { & "$PSScriptRoot\Set-Window.ps1" -Id $d2rProcess.Id -Title "$clientNum - $realm - PyroAlt - $title"     -Verbose:$Verbose -PassThru:$PassThru }
+                4 { & "$PSScriptRoot\Set-Window.ps1" -Id $d2rProcess.Id -Title "$clientNum - $realm - BabyJay - $title"     -Verbose:$Verbose -PassThru:$PassThru }
+                5 { & "$PSScriptRoot\Set-Window.ps1" -Id $d2rProcess.Id -Title "$clientNum - $realm - Pyromancer - $title"  -Verbose:$Verbose -PassThru:$PassThru }
+                6 { & "$PSScriptRoot\Set-Window.ps1" -Id $d2rProcess.Id -Title "$clientNum - $realm - Pyyromaniac - $title" -Verbose:$Verbose -PassThru:$PassThru }
+                7 { & "$PSScriptRoot\Set-Window.ps1" -Id $d2rProcess.Id -Title "$clientNum - $realm - Pyromania - $title"   -Verbose:$Verbose -PassThru:$PassThru }
+                8 { & "$PSScriptRoot\Set-Window.ps1" -Id $d2rProcess.Id -Title "$clientNum - $realm - Firebug - $title"     -Verbose:$Verbose -PassThru:$PassThru }
+                default { & "$PSScriptRoot\Set-Window.ps1" -Id $d2rProcess.Id -Title "1 - Pyro - $title"                    -Verbose:$Verbose -PassThru:$PassThru }
+            }
+        }
+    }
+
+    exit
+}
+
 Start-Sleep 3
-Split-AcrossMultiMonitors
+SplitAcrossMultiMonitors
 
 return
 

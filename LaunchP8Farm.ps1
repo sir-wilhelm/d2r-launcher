@@ -3,7 +3,8 @@
 $scriptRoot = $PSScriptRoot
 
 $farmClients = @(
-    @{ Account = "Pyro2";    ClientNumber = "2"; Mod = "partial" }
+    @{ Account = "Pyro2";    ClientNumber = "2" }
+    #@{ Account = "Pyro2";    ClientNumber = "2"; Mod = "partial" }
     @{ Account = "PyroAlt1"; ClientNumber = "3"; Mod = "main" }
     @{ Account = "Jay2";     ClientNumber = "4"; Mod = "main" }
     @{ Account = "PyroAlt2"; ClientNumber = "5"; Mod = "main" }
@@ -14,5 +15,5 @@ $farmClients = @(
 
 foreach ($client in $farmClients) {
     & "$scriptRoot\LaunchD2R.ps1" @client -LaunchMode direct -Region us
-    Start-Sleep 12
+    Start-Sleep 10
 }

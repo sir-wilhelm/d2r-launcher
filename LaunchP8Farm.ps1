@@ -14,6 +14,8 @@ $farmClients = @(
 )
 
 foreach ($client in $farmClients) {
-    & "$scriptRoot\LaunchD2R.ps1" @client -LaunchMode direct -Region us
-    Start-Sleep 10
+    if (-not (Get-Process d2r | Where-Object { $_.Path -like "*- $($client.ClientNumber)*" })) {
+        & "$scriptRoot\LaunchD2R.ps1" @client -LaunchMode direct -Region us
+        Start-Sleep 10
+    }
 }

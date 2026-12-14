@@ -68,8 +68,7 @@ if (-NOT $PSBoundParameters.ContainsKey('Width')) {
 if (-NOT $PSBoundParameters.ContainsKey('Height')) {
     $Height = $rectangle.Bottom - $rectangle.Top
 }
-if ($gotWindow -and $PSBoundParameters.ContainsKey('X') -and $PSBoundParameters.ContainsKey('Y') `
-           -and $PSBoundParameters.ContainsKey('Width') -and $PSBoundParameters.ContainsKey('Height')) {
+if ($gotWindow -and $PSBoundParameters.ContainsKey('X') -and $PSBoundParameters.ContainsKey('Y')) {
     [Window]::MoveWindow($handle, $x, $y, $Width, $Height, $True) | Out-Null
 }
 if ($PSBoundParameters.ContainsKey('Title')) {
